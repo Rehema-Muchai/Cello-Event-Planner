@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CELLO — ORGANIZER OS · GLOBAL STYLESHEET
+   Dual-theme Glow UI · glassmorphism · themed scrollbars
+   ============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal antialiased transition-colors duration-300;
+  }
+  .dark body {
+    @apply bg-charcoal text-cream;
+  }
+
+  ::selection {
+    @apply bg-violet/30 text-charcoal;
+  }
+  .dark ::selection {
+    @apply bg-violet/40 text-cream;
+  }
+
+  /* Native dropdown contrast — theme-aware defaults.
+     Component-level utility classes still override these. */
+  select,
+  option {
+    @apply bg-white text-charcoal;
+  }
+  .dark select,
+  .dark option {
+    @apply bg-charcoal text-cream;
+  }
+
+  /* ---- Cello-themed scrollbars (track / thumb / hover) ---- */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.55) rgba(18, 18, 18, 0.1);
+  }
+  .dark * {
+    scrollbar-color: rgba(139, 92, 246, 0.65) rgba(255, 255, 255, 0.06);
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: rgba(18, 18, 18, 0.08);
+    border-radius: 999px;
+  }
+  .dark *::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.75), rgba(234, 179, 8, 0.55));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 1), rgba(234, 179, 8, 0.9));
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-violet/60;
+  }
+}
+
+@layer utilities {
+  /* Frosted glass — light mode: high opacity for crisp contrast */
+  .glass {
+    @apply backdrop-blur-lg border bg-white/95 border-charcoal/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] transition-colors duration-300;
+  }
+  /* Frosted glass — dark mode: translucent glow */
+  .dark .glass {
+    @apply bg-white/10 border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+
+  /* Heavier glass for overlays / sidebars */
+  .glass-dark {
+    @apply backdrop-blur-xl border border-white/10 shadow-2xl bg-black/60;
+  }
+
+  /* Text glow accents */
+  .text-glow-violet {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
+  }
+
+  /* Hidden scrollbars where the UI intentionally conceals them */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

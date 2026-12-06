@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the event
+    function isEventOwner(eventId) {
+      return isSignedIn() && request.auth.uid == get(/databases/$(database)/documents/events/$(eventId)).data.hostId;
+    }
+
+    // USERS COLLECTION (Profiles & Rolodex)
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+      
+      // Global Vendor Rolodex
+      match /rolodex/{vendorId} {
+        allow read, write: if isSignedIn() && request.auth.uid == userId;
+      }
+    }
+
+    // EVENTS COLLECTION
+    match /events/{eventId} {
+      // Anyone logged in can create an event
+      allow create: if isSignedIn() && request.resource.data.hostId == request.auth.uid;
+      
+      // Only the owner can read, update, or delete their events
+      allow read, update, delete: if isSignedIn() && request.auth.uid == resource.data.hostId;
+
+      // SUB-COLLECTIONS (Tasks, Expenses, Vendors, Attendees, Photos, Transcripts)
+      // These are protected by ensuring the parent event belongs to the user
+      match /{subcollection}/{documentId} {
+        allow read, write: if isSignedIn() && request.auth.uid == get(/databases/$(database)/documents/events/$(eventId)).data.hostId;
+      }
+    }
+  }
+}
