@@ -136,24 +136,7 @@ firebase deploy --only hosting,firestore,storage,functions
 - **Env vars:** managed via Firebase, never in source
 - **Live:** `[PASTE URL]`
 
-## 🖼 Screenshots
-| Dashboard | Budget | Echo | Post-Event |
-|---|---|---|---|
-| `[img]` | `[img]` | `[img]` | `[img]` |
 
-## 📁 Project Structure
-```text
-cello-planner/
-├── src/
-│   ├── pages/        # auth, dashboard, events, budget, vendors, gate, gallery…
-│   ├── components/   # Kanban, Calendar, Echo recorder, Command Center…
-│   ├── hooks/        # useAuth, useRealtime, useEcho…
-│   ├── services/     # firebase config, EmailJS, NLP parser
-│   └── utils/        # conflict engine, burn-rate, success score
-├── functions/        # serverless logic (.env gitignored, .env.example committed)
-├── firestore.rules / storage.rules   # zero-trust security
-└── firebase.json
-```
 ## 🖼 Screenshots
 
 ### Event Hub Dashboard
@@ -168,4 +151,19 @@ cello-planner/
 ### Test Suite Output
 ![Tests](screenshots/test-output.png)
 ---
+
+## 📁 Project Structure
+```text
+cello-planner/
+├── src/
+│   ├── pages/        # auth, dashboard, events, budget, vendors, gate, gallery…
+│   ├── components/   # Kanban, Calendar, Echo recorder, Command Center…
+│   ├── hooks/        # useAuth, useRealtime, useEcho…
+│   ├── services/     # firebase config, EmailJS, NLP parser
+│   └── utils/        # conflict engine, burn-rate, success score
+├── functions/        # serverless logic (.env gitignored, .env.example committed)
+├── firestore.rules / storage.rules   # zero-trust security
+└── firebase.json
+```
+
 Built with ❤️ and a lot of coffee. © Rehema-Muchai.
