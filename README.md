@@ -124,7 +124,7 @@ npm run dev
 npm test            # unit
 npm run test:e2e    # e2e (if configured)
 ```
-**Latest run:** `[PASTE PASSING TEST OUTPUT / SCREENSHOT]`
+**Latest run:** ![Tests](screenshots/test-output.png)
 
 ## ☁️ Deployment
 ```bash
@@ -134,7 +134,7 @@ firebase deploy --only hosting,firestore,storage,functions
 - **Frontend:** Firebase Hosting (global CDN)
 - **Backend/DB:** Firestore + Auth + Storage + Cloud Functions
 - **Env vars:** managed via Firebase, never in source
-- **Live:** `[PASTE URL]`
+- **Live:** `https://cello-planner.web.app`
 
 
 ## 🖼 Screenshots
