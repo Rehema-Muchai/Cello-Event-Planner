@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | 🌐 **Live Demo** | `https://cello-planner.web.app/` |
-| 📹 **Walkthrough** | `https://drive.google.com/file/d/1sEtZduVymd3J1UxehIavG6r4O8qUJHEy/view?usp=drive_link` |
+| 📹 **Walkthrough** | `https://drive.google.com/file/d/1y8-9pP2mKtmRRW3-7lLuwHXs3_rocTCp/view?usp=sharing` |
 | 👤 **Author** | Rehema-Muchai |
 
 ---
