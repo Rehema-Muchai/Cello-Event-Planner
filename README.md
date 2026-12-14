@@ -154,6 +154,18 @@ cello-planner/
 ├── firestore.rules / storage.rules   # zero-trust security
 └── firebase.json
 ```
+## 🖼 Screenshots
 
+### Event Hub Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Cello Echo Voice Transcription
+![Echo](screenshots/echo.png)
+
+### Conflict Detection Warning
+![Conflict](screenshots/conflict-warning.png)
+
+### Test Suite Output
+![Tests](screenshots/test-output.png)
 ---
 Built with ❤️ and a lot of coffee. © Rehema-Muchai.
