@@ -7,8 +7,8 @@
 
 | | |
 |---|---|
-| 🌐 **Live Demo** | `[PASTE YOUR FIREBASE HOSTING URL]` |
-| 📹 **Walkthrough** | `[PASTE LOOM / YOUTUBE LINK]` |
+| 🌐 **Live Demo** | `https://cello-planner.web.app/` |
+| 📹 **Walkthrough** | `https://drive.google.com/file/d/1y8-9pP2mKtmRRW3-7lLuwHXs3_rocTCp/view?usp=sharing` |
 | 👤 **Author** | Rehema-Muchai |
 
 ---
